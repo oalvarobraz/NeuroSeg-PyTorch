@@ -6,10 +6,13 @@ from sklearn.model_selection import train_test_split
 import albumentations as A
 from albumentations.pytorch import ToTensorV2
 import os
+import sys
 
-from dataset import TumorDataset
-from utils import get_data_dataframe
-from model import UNet
+sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
+
+from src.dataset import TumorDataset
+from src.utils import get_data_dataframe, DiceLoss
+from src.model import UNet
 from tqdm import tqdm
 
 
@@ -19,7 +22,7 @@ BATCH_SIZE = 16
 NUM_EPOCHS = 10
 IMAGE_HEIGHT = 256
 IMAGE_WIDTH = 256
-DATA_DIR = "lgg-mri-segmentation/"
+DATA_DIR = "data/raw/lgg-mri-segmentation/"
 
 
 def get_transforms():
@@ -61,6 +64,23 @@ def get_loaders(data_dir, batch_size, train_transform, val_transform, val_size=0
 
     return train_dataloader, val_dataloader
 
+def check_dice_score(loader, model, device="cuda"):
+    dice_score = 0
+    model.eval()
+
+    with torch.no_grad():
+        for x, y in loader:
+            x = x.to(device)
+            y = y.to(device)
+            
+            preds = torch.sigmoid(model(x))
+            preds = (preds > 0.5).float()
+            
+            dice_score += (2 * (preds * y).sum()) / ((preds + y).sum() + 1e-8)
+
+    print(f"Dice Score Médio: {dice_score/len(loader):.4f}")
+    model.train()
+    return dice_score / len(loader)
 
 def check_accuracy(loader, model, device="cuda"):
     num_correct = 0
@@ -82,7 +102,7 @@ def check_accuracy(loader, model, device="cuda"):
     model.train()
     return accuracy.item()
 
-def train_fn(loader, val_loader, model, optimizer, loss_fn, scaler):
+def train_fn(loader, val_loader, model, optimizer, loss_fn_bce, loss_fn_dice, scaler):
     loop = tqdm(loader)
     
     total_loss = 0
@@ -94,7 +114,9 @@ def train_fn(loader, val_loader, model, optimizer, loss_fn, scaler):
 
         with torch.amp.autocast('cuda'):
             predictions = model(data)
-            loss = loss_fn(predictions, targets)
+            loss1 = loss_fn_bce(predictions, targets)
+            loss2 = loss_fn_dice(predictions, targets)
+            loss = loss1 + loss2
 
         # Backward
         optimizer.zero_grad()
@@ -123,11 +145,12 @@ if __name__ == '__main__':
 
     # Inicializar Modelo e Treinamento
     model = UNet(in_channels=3, out_channels=1).to(DEVICE)
-    loss_fn = nn.BCEWithLogitsLoss()
+    loss_fn_bce = nn.BCEWithLogitsLoss()
+    loss_fn_dice = DiceLoss()
     optimizer = Adam(model.parameters(), lr=LEARNING_RATE)
     scaler = torch.amp.GradScaler('cuda')
 
-    best_acc = 0.0
+    best_dice = 0.0
     patience = 5
     patience_counter = 0
 
@@ -136,19 +159,19 @@ if __name__ == '__main__':
     for epoch in range(NUM_EPOCHS):
         print(f"\nEpoch {epoch+1}/{NUM_EPOCHS}")
         
-        avg_loss = train_fn(train_loader, val_loader, model, optimizer, loss_fn, scaler)
+        avg_loss = train_fn(train_loader, val_loader, model, optimizer, loss_fn_bce, loss_fn_dice, scaler)
         
         val_acc = check_accuracy(val_loader, model, device=DEVICE)
         train_acc = check_accuracy(train_loader, model, device=DEVICE)
-        
+        val_dice = check_dice_score(val_loader, model, device=DEVICE)
         print(f"Loss: {avg_loss:.4f} | Train Acc: {train_acc:.2f}% | Val Acc: {val_acc:.2f}%")
 
         # Checkpoint e Early Stopping
-        if val_acc > best_acc:
-            best_acc = val_acc
+        if val_dice > best_dice:
+            best_dice = val_dice
             patience_counter = 0
             torch.save(model.state_dict(), "saved_models/best_model.pth")
-            print("Modelo salvo (Melhor Acurácia)!")
+            print(f"Modelo salvo! Novo Best Dice: {best_dice:.4f}")
         else:
             patience_counter += 1
             print(f"Sem melhoria. Patience: {patience_counter}/{patience}")
