@@ -205,3 +205,12 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+lgg-mri-segmentation/
+kaggle_3m/
+data/
+*.tif
+*.png
+*.jpg
+
+.ipynb_checkpoints/
