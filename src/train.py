@@ -19,7 +19,7 @@ from tqdm import tqdm
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 LEARNING_RATE = 1e-4
 BATCH_SIZE = 16
-NUM_EPOCHS = 10
+NUM_EPOCHS = 30
 IMAGE_HEIGHT = 256
 IMAGE_WIDTH = 256
 DATA_DIR = "data/raw/lgg-mri-segmentation/"
@@ -30,6 +30,9 @@ def get_transforms():
         A.Resize(height=IMAGE_HEIGHT, width=IMAGE_WIDTH),
         A.Rotate(limit=35, p=0.5),
         A.HorizontalFlip(p=0.5),
+        A.VerticalFlip(p=0.5),
+        A.RandomBrightnessContrast(p=0.2),
+        A.GaussNoise(p=0.1),
         A.Normalize(
             mean=[0.0, 0.0, 0.0],
             std=[1.0, 1.0, 1.0],
@@ -51,7 +54,7 @@ def get_transforms():
     return train_transform, val_transform
 
 
-def get_loaders(data_dir, batch_size, train_transform, val_transform, val_size=0.2, num_workers=2, pin_memory=True):
+def get_loaders(data_dir, batch_size, train_transform, val_transform, val_size=0.15, num_workers=2, pin_memory=True):
     df = get_data_dataframe(data_dir=data_dir)
 
     train_df, val_df = train_test_split(df, test_size=val_size, random_state=42)
@@ -78,7 +81,6 @@ def check_dice_score(loader, model, device="cuda"):
             
             dice_score += (2 * (preds * y).sum()) / ((preds + y).sum() + 1e-8)
 
-    print(f"Dice Score Médio: {dice_score/len(loader):.4f}")
     model.train()
     return dice_score / len(loader)
 
@@ -148,10 +150,15 @@ if __name__ == '__main__':
     loss_fn_bce = nn.BCEWithLogitsLoss()
     loss_fn_dice = DiceLoss()
     optimizer = Adam(model.parameters(), lr=LEARNING_RATE)
+
+    scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
+        optimizer, mode='max', factor=0.1, patience=3
+    )
+
     scaler = torch.amp.GradScaler('cuda')
 
     best_dice = 0.0
-    patience = 5
+    patience = 8
     patience_counter = 0
 
     print(f"Iniciando treinamento no dispositivo: {DEVICE}")
@@ -160,11 +167,12 @@ if __name__ == '__main__':
         print(f"\nEpoch {epoch+1}/{NUM_EPOCHS}")
         
         avg_loss = train_fn(train_loader, val_loader, model, optimizer, loss_fn_bce, loss_fn_dice, scaler)
-        
-        val_acc = check_accuracy(val_loader, model, device=DEVICE)
-        train_acc = check_accuracy(train_loader, model, device=DEVICE)
         val_dice = check_dice_score(val_loader, model, device=DEVICE)
-        print(f"Loss: {avg_loss:.4f} | Train Acc: {train_acc:.2f}% | Val Acc: {val_acc:.2f}%")
+
+        scheduler.step(val_dice)
+        
+        print(f"Loss Médio: {avg_loss:.4f} | Val Dice Score: {val_dice:.4f}")
+        print(f"LR Atual: {optimizer.param_groups[0]['lr']:.6f}")
 
         # Checkpoint e Early Stopping
         if val_dice > best_dice:
