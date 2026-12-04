@@ -1,13 +1,13 @@
-# 🧠 NeuroSeg-PyTorch: Segmentação de Tumores Cerebrais
+# 🧠 NeuroSeg-PyTorch: Brain Tumor Segmentation
 
-> **Status:** Concluído ✅  
-> **Modelo:** U-Net (Implementação do Zero)  
-> **Dice Score:** ~0.85 (Validação)  
-> **Aplicação:** Segmentação Médica em Imagens de MRI
+> **Status:** Completed ✅  
+> **Model:** U-Net (Implemented from Scratch)  
+> **Dice Score:** ~0.85 (Validation)  
+> **Application:** Medical Segmentation on MRI Images
 
-O **NeuroSeg-PyTorch** é um projeto de Visão Computacional aplicado à área médica, implementando uma rede neural **U-Net** do zero para segmentação automática de tumores cerebrais em imagens de ressonância magnética (MRI).
+**NeuroSeg-PyTorch** is a Computer Vision project applied to the medical domain, implementing a **U-Net** neural network from scratch for automatic brain tumor segmentation in magnetic resonance imaging (MRI).
 
-O sistema utiliza técnicas avançadas de Deep Learning incluindo **Mixed Precision Training**, **Data Augmentation robusto** e **loss functions especializadas** para segmentação médica, alcançando métricas competitivas no dataset LGG MRI Segmentation.
+The system uses advanced Deep Learning techniques including **Mixed Precision Training**, **robust Data Augmentation** and **specialized loss functions** for medical segmentation, achieving competitive metrics on the LGG MRI Segmentation dataset.
 
 ![Python](https://img.shields.io/badge/Python-3.8%2B-blue?style=for-the-badge&logo=python&logoColor=ffdd54)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-ee4c2c?style=for-the-badge&logo=pytorch&logoColor=white)
@@ -16,78 +16,78 @@ O sistema utiliza técnicas avançadas de Deep Learning incluindo **Mixed Precis
 
 ---
 
-## 🗂️ Estrutura do Projeto
+## 🗂️ Project Structure
 
 ```text
 neuroseg-pytorch/
 │
 ├── data/
-│   └── raw/                # Imagens MRI originais
+│   └── raw/                # Original MRI images
 │
-├── models/                 # Checkpoints dos modelos treinados
+├── models/                 # Trained model checkpoints
 │
 ├── src/
-│   ├── model.py            # Arquitetura U-Net
-│   ├── dataset.py          # Custom Dataset para MRI
-│   ├── train.py            # Loop de treinamento
-│   ├── predict.py          # Script de inferência (CLI)
-│   └── utils.py            # Funções auxiliares
+│   ├── model.py            # U-Net architecture
+│   ├── dataset.py          # Custom Dataset for MRI
+│   ├── train.py            # Training loop
+│   ├── predict.py          # Inference script (CLI)
+│   └── utils.py            # Helper functions
 │
-├── demo.ipynb              # Visualização interativa dos resultados
+├── demo.ipynb              # Interactive visualization of results
 │
-├── requirements.txt        # Dependências
+├── requirements.txt        # Dependencies
 │
-└── README.md               # Este arquivo
+└── README.md               # This file
 ```
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## 🛠️ Technologies Used
 
 ### 🔹 Deep Learning
 
-- **PyTorch:** Framework principal de Deep Learning
-- **Torchvision:** Utilitários e transformações
-- **U-Net:** Arquitetura especializada em segmentação
+- **PyTorch:** Main Deep Learning framework
+- **Torchvision:** Utilities and transforms
+- **U-Net:** Architecture specialized in segmentation
 
 ### 🔹 Data Augmentation
 
-- **Albumentations:** Pipeline de augmentation avançado
-- **Transformações:** Rotação, flip, ajuste de brilho, ruído gaussiano
+- **Albumentations:** Advanced augmentation pipeline
+- **Transforms:** Rotation, flip, brightness adjustment, Gaussian noise
 
-### 🔹 Otimização
+### 🔹 Optimization
 
-- **Mixed Precision (FP16):** Aceleração de treinamento com AMP
-- **ReduceLROnPlateau:** Scheduler adaptativo de learning rate
+- **Mixed Precision (FP16):** Training acceleration with AMP
+- **ReduceLROnPlateau:** Adaptive learning rate scheduler
 
-### 🔹 Visualização & Análise
+### 🔹 Visualization & Analysis
 
-- **Matplotlib:** Visualização de resultados
-- **OpenCV:** Processamento de imagens
-- **Pandas:** Análise de métricas
-- **Scikit-learn:** Métricas de avaliação
+- **Matplotlib:** Results visualization
+- **OpenCV:** Image processing
+- **Pandas:** Metrics analysis
+- **Scikit-learn:** Evaluation metrics
 
 ---
 
-## 🧠 Sobre o Projeto
+## 🧠 About the Project
 
-### 🔹 Motivação
+### 🔹 Motivation
 
-A segmentação automática de tumores cerebrais em imagens de ressonância magnética é um desafio crítico na área médica. Este projeto demonstra como Deep Learning pode auxiliar radiologistas na identificação precisa e rápida de regiões tumorais.
+Automatic segmentation of brain tumors in magnetic resonance images is a critical challenge in medicine. This project demonstrates how Deep Learning can help radiologists identify tumor regions accurately and quickly.
 
-### 🔹 Aplicação Clínica
+### 🔹 Clinical Application
 
-**Benefícios:**
-- ⚡ Redução significativa do tempo de análise
-- 🎯 Maior precisão na delimitação de tumores
-- 📊 Quantificação objetiva do volume tumoral
-- 🔄 Monitoramento da evolução do tumor ao longo do tempo
+**Benefits:**
+- ⚡ Significant reduction in analysis time
+- 🎯 Greater precision in tumor delineation
+- 📊 Objective quantification of tumor volume
+- 🔄 Monitoring of tumor progression over time
 
-**Desafios:**
-- Variabilidade de formas e tamanhos dos tumores
-- Diferentes tipos de MRI (T1, T2, FLAIR)
-- Artefatos e ruído nas imagens
-- Necessidade de alta precisão (contexto médico)
+**Challenges:**
+- Variability in tumor shapes and sizes
+- Different MRI types (T1, T2, FLAIR)
+- Artifacts and noise in the images
+- Need for high precision (medical context)
 
 ---
 
@@ -95,25 +95,25 @@ A segmentação automática de tumores cerebrais em imagens de ressonância magn
 
 ### 🔹 LGG MRI Segmentation
 
-O dataset utilizado contém imagens de ressonância magnética de **gliomas de baixo grau** (Low-Grade Glioma - LGG).
+The dataset contains magnetic resonance images of **low-grade gliomas** (Low-Grade Glioma - LGG).
 
-**Características:**
-- 📷 **Total de Imagens:** ~3.000 pares (imagem + máscara)
-- 🎯 **Formato:** TIFF (256x256 pixels)
-- 🏥 **Fonte:** Repositórios médicos públicos
-- ⚕️ **Anotação:** Máscaras binárias segmentadas por especialistas
+**Characteristics:**
+- 📷 **Total Images:** ~3,000 pairs (image + mask)
+- 🎯 **Format:** TIFF (256x256 pixels)
+- 🏥 **Source:** Public medical repositories
+- ⚕️ **Annotation:** Binary masks segmented by specialists
 
 **Classes:**
-- `0` → Background (Tecido saudável)
-- `1` → Tumor (Região segmentada)
+- `0` → Background (Healthy tissue)
+- `1` → Tumor (Segmented region)
 
 ---
 
-## 🏗️ Arquitetura U-Net
+## 🏗️ U-Net Architecture
 
-A **U-Net** é uma arquitetura convolucional especializada em segmentação, caracterizada por sua forma de "U" e conexões skip.
+**U-Net** is a convolutional architecture specialized in segmentation, characterized by its "U" shape and skip connections.
 
-### 🔹 Características
+### 🔹 Characteristics
 
 ```
                     ┌─────────────┐
@@ -150,26 +150,26 @@ A **U-Net** é uma arquitetura convolucional especializada em segmentação, car
                     └─────────────┘
 ```
 
-**Componentes Principais:**
-1. **Encoder:** Extrai features em múltiplas escalas
-2. **Bottleneck:** Representação mais compacta
-3. **Decoder:** Reconstrói a segmentação
-4. **Skip Connections:** Preserva detalhes espaciais
+**Main Components:**
+1. **Encoder:** Extracts features at multiple scales
+2. **Bottleneck:** Most compact representation
+3. **Decoder:** Reconstructs the segmentation
+4. **Skip Connections:** Preserve spatial details
 
 ---
 
-## 🎯 Treinamento
+## 🎯 Training
 
 ### 🔹 Loss Function
 
-O modelo utiliza uma **loss combinada** especializada em segmentação:
+The model uses a **combined loss** specialized for segmentation:
 
 ```python
 total_loss = dice_loss + binary_cross_entropy_loss
 
-# Onde:
-# - Dice Loss: Otimiza o Dice Score diretamente
-# - BCE Loss: Penaliza pixel-wise classification
+# Where:
+# - Dice Loss: Optimizes the Dice Score directly
+# - BCE Loss: Penalizes pixel-wise classification
 ```
 
 **Dice Loss:**
@@ -180,7 +180,7 @@ Dice Loss = 1 - Dice
 
 ### 🔹 Data Augmentation
 
-Pipeline robusto implementado com **Albumentations**:
+Robust pipeline implemented with **Albumentations**:
 
 ```python
 augmentations = Compose([
@@ -193,78 +193,78 @@ augmentations = Compose([
 ])
 ```
 
-**Justificativa:**
-- Aumenta variabilidade do dataset
-- Simula diferentes condições de captura
-- Previne overfitting
-- Melhora generalização
+**Rationale:**
+- Increases dataset variability
+- Simulates different acquisition conditions
+- Prevents overfitting
+- Improves generalization
 
-### 🔹 Otimização
+### 🔹 Optimization
 
-**Técnicas Implementadas:**
-- ✅ **Mixed Precision (FP16):** Treino ~2x mais rápido
-- ✅ **Adam Optimizer:** Learning rate inicial de 1e-4
-- ✅ **ReduceLROnPlateau:** Reduz LR quando o loss estagna
-- ✅ **Early Stopping:** Paciência de 10 épocas
-- ✅ **Gradient Clipping:** Evita explosão de gradientes
+**Implemented Techniques:**
+- ✅ **Mixed Precision (FP16):** ~2x faster training
+- ✅ **Adam Optimizer:** Initial learning rate of 1e-4
+- ✅ **ReduceLROnPlateau:** Reduces LR when the loss plateaus
+- ✅ **Early Stopping:** Patience of 10 epochs
+- ✅ **Gradient Clipping:** Prevents exploding gradients
 
 ---
 
-## 📈 Resultados
+## 📈 Results
 
-O modelo alcançou métricas competitivas, demonstrando capacidade de segmentação precisa.
+The model achieved competitive metrics, demonstrating accurate segmentation capability.
 
-### 🔹 Métricas Principais
+### 🔹 Main Metrics
 
-| Métrica | Valor | Status |
+| Metric | Value | Status |
 |---------|-------|--------|
-| **Dice Score (Validação)** | **~0.85** | 🟢 Excelente |
-| **IoU (Intersection over Union)** | ~0.74 | 🟢 Bom |
-| **Pixel Accuracy** | ~0.96 | 🟢 Excelente |
-| **Precision** | ~0.87 | 🟢 Bom |
-| **Recall** | ~0.84 | 🟢 Bom |
+| **Dice Score (Validation)** | **~0.85** | 🟢 Excellent |
+| **IoU (Intersection over Union)** | ~0.74 | 🟢 Good |
+| **Pixel Accuracy** | ~0.96 | 🟢 Excellent |
+| **Precision** | ~0.87 | 🟢 Good |
+| **Recall** | ~0.84 | 🟢 Good |
 
-### 🔹 Interpretação Clínica
+### 🔹 Clinical Interpretation
 
-**Dice Score de 0.85** significa:
-- ✅ Alta concordância entre predição e ground truth
-- ✅ Sobreposição de ~85% das áreas tumorais
-- ✅ Adequado para assistência clínica (com supervisão)
+A **Dice Score of 0.85** means:
+- ✅ High agreement between prediction and ground truth
+- ✅ ~85% overlap of the tumor areas
+- ✅ Suitable for clinical assistance (with supervision)
 
-**Análise Qualitativa:**
-- ✅ Delimita bem bordas de tumores grandes
-- ✅ Identifica múltiplas regiões tumorais
-- ⚠️ Pode ter dificuldade com tumores muito pequenos (<5mm)
-- ⚠️ Requer validação em diferentes tipos de MRI
+**Qualitative Analysis:**
+- ✅ Delineates the borders of large tumors well
+- ✅ Identifies multiple tumor regions
+- ⚠️ May struggle with very small tumors (<5mm)
+- ⚠️ Requires validation on different MRI types
 
 ---
 
-## ⚙️ Como Executar
+## ⚙️ How to Run
 
-### 1️⃣ Clone o repositório
+### 1️⃣ Clone the repository
 
 ```bash
 git clone https://github.com/oalvarobraz/NeuroSeg-PyTorch.git
 cd NeuroSeg-PyTorch
 ```
 
-### 2️⃣ Instale as dependências
+### 2️⃣ Install the dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3️⃣ Baixe o dataset
+### 3️⃣ Download the dataset
 
-Acesse [Kaggle - LGG MRI Segmentation](https://www.kaggle.com/datasets/mateuszbuda/lgg-mri-segmentation) e extraia em `data/raw/`
+Go to [Kaggle - LGG MRI Segmentation](https://www.kaggle.com/datasets/mateuszbuda/lgg-mri-segmentation) and extract it into `data/raw/`
 
-### 4️⃣ Treine o modelo
+### 4️⃣ Train the model
 
 ```bash
 python src/train.py
 ```
 
-**Argumentos opcionais:**
+**Optional arguments:**
 ```bash
 python src/train.py \
   --epochs 50 \
@@ -273,15 +273,15 @@ python src/train.py \
   --device cuda
 ```
 
-### 5️⃣ Execute inferência (CLI)
+### 5️⃣ Run inference (CLI)
 
-**Segmentar uma imagem específica:**
+**Segment a specific image:**
 
 ```bash
 python src/predict.py --image data/raw/sample_image.tif
 ```
 
-**Com visualização:**
+**With visualization:**
 
 ```bash
 python src/predict.py \
@@ -290,47 +290,47 @@ python src/predict.py \
   --visualize
 ```
 
-### 6️⃣ Visualização interativa
+### 6️⃣ Interactive visualization
 
-Abra o notebook de demonstração:
+Open the demo notebook:
 
 ```bash
 jupyter notebook demo.ipynb
 ```
 
-O notebook permite:
-- 📊 Visualizar predições lado a lado com ground truth
-- 🎨 Comparar múltiplas imagens
-- 📈 Analisar métricas por imagem
-- 🔍 Inspecionar casos difíceis
+The notebook lets you:
+- 📊 View predictions side by side with the ground truth
+- 🎨 Compare multiple images
+- 📈 Analyze per-image metrics
+- 🔍 Inspect difficult cases
 
 ---
 
-## 🎛️ Argumentos da Linha de Comando
+## 🎛️ Command-Line Arguments
 
 ### Train Script
 
-| Argumento | Descrição | Padrão |
+| Argument | Description | Default |
 |-----------|-----------|--------|
-| `--epochs` | Número de épocas | `50` |
-| `--batch-size` | Tamanho do batch | `16` |
-| `--lr` | Learning rate inicial | `1e-4` |
-| `--device` | GPU ou CPU | `cuda` |
-| `--checkpoint` | Caminho para checkpoint | `None` |
+| `--epochs` | Number of epochs | `50` |
+| `--batch-size` | Batch size | `16` |
+| `--lr` | Initial learning rate | `1e-4` |
+| `--device` | GPU or CPU | `cuda` |
+| `--checkpoint` | Path to checkpoint | `None` |
 
 ### Predict Script
 
-| Argumento | Descrição | Padrão |
+| Argument | Description | Default |
 |-----------|-----------|--------|
-| `--image` | Caminho da imagem MRI | - |
-| `--model` | Caminho do modelo | `models/best.pth` |
-| `--output` | Arquivo de saída | `prediction.png` |
-| `--visualize` | Mostrar resultado | `False` |
-| `--threshold` | Limiar de binarização | `0.5` |
+| `--image` | Path to the MRI image | - |
+| `--model` | Path to the model | `models/best.pth` |
+| `--output` | Output file | `prediction.png` |
+| `--visualize` | Show result | `False` |
+| `--threshold` | Binarization threshold | `0.5` |
 
 ---
 
-## 📦 Dependências Principais
+## 📦 Main Dependencies
 
 ```text
 # Deep Learning
@@ -361,9 +361,9 @@ ipywidgets>=8.0.0
 
 ---
 
-## 🧪 Exemplo de Predição
+## 🧪 Prediction Example
 
-### Entrada → Processamento → Saída
+### Input → Processing → Output
 
 ```
 ┌─────────────────┐      ┌─────────────────┐      ┌─────────────────┐
@@ -372,7 +372,7 @@ ipywidgets>=8.0.0
 └─────────────────┘      └─────────────────┘      └─────────────────┘
 ```
 
-**Visualização:**
+**Visualization:**
 ```
 Original MRI          Ground Truth          Prediction
 ┌───────────┐        ┌───────────┐        ┌───────────┐
@@ -384,94 +384,94 @@ Original MRI          Ground Truth          Prediction
 
 ---
 
-## 🚀 Roadmap: Próximos Passos
+## 🚀 Roadmap: Next Steps
 
-### 🔹 1. Arquiteturas Avançadas
+### 🔹 1. Advanced Architectures
 
-- Implementar **U-Net++** (nested U-Net)
-- Testar **Attention U-Net** (attention gates)
-- Experimentar **TransUNet** (Transformer + U-Net)
+- Implement **U-Net++** (nested U-Net)
+- Test **Attention U-Net** (attention gates)
+- Experiment with **TransUNet** (Transformer + U-Net)
 
 ### 🔹 2. Multi-Class Segmentation
 
-- Expandir para múltiplas classes (tumor core, edema, necrose)
-- Dataset BraTS (Brain Tumor Segmentation)
-- Loss functions para multi-class
+- Expand to multiple classes (tumor core, edema, necrosis)
+- BraTS dataset (Brain Tumor Segmentation)
+- Loss functions for multi-class
 
 ### 🔹 3. Ensemble Methods
 
-- Combinar predições de múltiplos modelos
+- Combine predictions from multiple models
 - Test-Time Augmentation (TTA)
-- Voting ou averaging strategies
+- Voting or averaging strategies
 
 ### 🔹 4. 3D Segmentation
 
-- Migrar para volumes 3D completos (não slices 2D)
-- U-Net 3D com convoluções volumétricas
-- Maior contexto espacial
+- Move to full 3D volumes (not 2D slices)
+- 3D U-Net with volumetric convolutions
+- Greater spatial context
 
-### 🔹 5. Deploy Clínico
+### 🔹 5. Clinical Deployment
 
-- Interface web com **Streamlit** ou **Gradio**
-- Integração com PACS (Picture Archiving and Communication System)
-- Validação por radiologistas
-- Certificação regulatória (FDA, ANVISA)
-
----
-
-## ✅ Principais Aprendizados
-
-- **Arquitetura U-Net:** Implementação completa do zero de uma arquitetura especializada
-- **Segmentação médica:** Desafios específicos de imagens médicas (ruído, variabilidade)
-- **Loss functions especializadas:** Dice Loss otimiza diretamente a métrica de interesse
-- **Mixed Precision:** Aceleração significativa de treinamento (2x faster)
-- **Data Augmentation:** Crucial para generalização com datasets médicos limitados
-- **Métricas médicas:** Dice Score, IoU são padrão ouro em segmentação médica
+- Web interface with **Streamlit** or **Gradio**
+- Integration with PACS (Picture Archiving and Communication System)
+- Validation by radiologists
+- Regulatory certification (FDA, ANVISA)
 
 ---
 
-## 🎯 Conclusão
+## ✅ Key Takeaways
 
-O **NeuroSeg-PyTorch** demonstra com sucesso a aplicação de Deep Learning em **segmentação médica**, alcançando **Dice Score de 0.85** em imagens de ressonância magnética.
-
-**Conquistas:**
-- ✅ Implementação completa da arquitetura U-Net do zero
-- ✅ Pipeline de treinamento otimizado com Mixed Precision
-- ✅ Data Augmentation robusto para imagens médicas
-- ✅ Métricas competitivas no dataset LGG MRI
-
-**Impacto Potencial:**
-- 🏥 Assistência a radiologistas na análise de exames
-- ⚡ Redução do tempo de diagnóstico
-- 📊 Quantificação objetiva de tumores
-- 🔬 Base para pesquisas em oncologia
-
-Este projeto serve como base sólida para sistemas de **auxílio ao diagnóstico médico**, com potencial de expansão para outros tipos de segmentação e modalidades de imagem.
+- **U-Net architecture:** Complete from-scratch implementation of a specialized architecture
+- **Medical segmentation:** Challenges specific to medical images (noise, variability)
+- **Specialized loss functions:** Dice Loss directly optimizes the metric of interest
+- **Mixed Precision:** Significant training speed-up (2x faster)
+- **Data Augmentation:** Crucial for generalization with limited medical datasets
+- **Medical metrics:** Dice Score and IoU are the gold standard in medical segmentation
 
 ---
 
-## 📌 Autor
+## 🎯 Conclusion
+
+**NeuroSeg-PyTorch** successfully demonstrates the application of Deep Learning to **medical segmentation**, achieving a **Dice Score of 0.85** on magnetic resonance images.
+
+**Achievements:**
+- ✅ Complete from-scratch implementation of the U-Net architecture
+- ✅ Optimized training pipeline with Mixed Precision
+- ✅ Robust Data Augmentation for medical images
+- ✅ Competitive metrics on the LGG MRI dataset
+
+**Potential Impact:**
+- 🏥 Assisting radiologists in exam analysis
+- ⚡ Reduced diagnosis time
+- 📊 Objective tumor quantification
+- 🔬 Foundation for oncology research
+
+This project serves as a solid foundation for **computer-aided medical diagnosis** systems, with potential for expansion to other types of segmentation and imaging modalities.
+
+---
+
+## 📌 Author
 
 **Álvaro Braz**
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/alvaro-braz-cunha)
 
-Projeto desenvolvido para fins de **estudo, pesquisa e portfólio profissional em Deep Learning aplicado à área médica**.
+Project developed for **study, research and professional portfolio purposes in Deep Learning applied to medicine**.
 
 ---
 
-## 📄 Licença
+## 📄 License
 
-Este projeto está sob a licença MIT. Veja o arquivo `LICENSE` para mais detalhes.
+This project is licensed under the MIT License. See the `LICENSE` file for more details.
 
-⚠️ **Aviso Importante:** Este projeto é apenas para fins educacionais e de pesquisa. Não deve ser utilizado para diagnóstico médico real sem validação clínica e aprovação regulatória.
+⚠️ **Important Notice:** This project is for educational and research purposes only. It must not be used for real medical diagnosis without clinical validation and regulatory approval.
 
 ---
 
-## 🙏 Agradecimentos
+## 🙏 Acknowledgments
 
-- **Kaggle:** Dataset LGG MRI Segmentation
-- **PyTorch Team:** Framework excepcional
-- **Albumentations:** Biblioteca poderosa de augmentation
-- **Comunidade Médica Open Source:** Por compartilhar conhecimento sobre AI em medicina
-- **Ronneberger et al.:** Pela arquitetura U-Net original (2015)
+- **Kaggle:** LGG MRI Segmentation dataset
+- **PyTorch Team:** An exceptional framework
+- **Albumentations:** A powerful augmentation library
+- **Open Source Medical Community:** For sharing knowledge about AI in medicine
+- **Ronneberger et al.:** For the original U-Net architecture (2015)
