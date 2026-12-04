@@ -228,7 +228,7 @@ The model achieved competitive metrics, demonstrating accurate segmentation capa
 
 A **Dice Score of 0.85** means:
 - ✅ High agreement between prediction and ground truth
-- ✅ ~85% overlap of the tumor areas
+- ✅ High agreement between predicted and ground-truth tumor masks (Dice = 2·|A∩B| / (|A|+|B|))
 - ✅ Suitable for clinical assistance (with supervision)
 
 **Qualitative Analysis:**
